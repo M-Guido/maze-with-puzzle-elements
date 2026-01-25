@@ -19,18 +19,19 @@ public class Zasady {
 
         JTextArea textArea = new JTextArea(
                 "Zasady gry: \n\n" + "Twoim głównym zdaniem jest przejść labirynt, jednak na trasie labiryntu spotkasz" +
-                        " 3 zadania do wykonania:\n\n" +
-                        "1. Gra Wordle:\n " +
-                        "Masz 6 prób, aby odgadnąć ukryte słowo\n" +
+                        " 3 typy zadań do wykonania:\n\n" +
+                        "1. Gra Wordle:\n" +
+                        "Masz 5 prób, aby odgadnąć ukryte słowo\n" +
                         "Po każdej próbie litery mogą zmienić kolor:\n" +
-                        "zielony – litera jest na właściwym miejscu,\n" +
+                        "zielony – litera występuje i jest na właściwym miejscu,\n" +
                         "żółty – litera występuje, ale w innym miejscu,\n" +
                         "szary – litery nie ma w słowie.\n\n"+
                         "2. Zadania matematyczne: \n" +
-                        "Dostaniesz zadania matematyczne do rozwiązania. Jest tylko jedna odpowiedź poprawna, wynik należy wpisać w rubryke.\n\n" +
+                        "Dostaniesz zadania matematyczne do rozwiązania. Jest tylko jedna odpowiedź poprawna, należy zaznaczyć, kafelek który posiada prawidłowy wynik\n\n" +
                         "3. Pytania z wiedzy ogólnej: \n" +
-                        "Dostaniesz pytanie z wiedzy ogólnej np. geografii. Należy wpisać w rubryke poprawną odpowiedź, przykładowe pytanie:\n" +
-                        "Jaka jest stolica Hiszpanii?" +
+                        "Dostaniesz pytanie z wiedzy ogólnej np. geografii. Należy zaznaczyć kafelek z poprawna odpowiedzią, po niepoprawnej losowane jest nastepnę pytanie, przykładowe pytanie:\n" +
+                        "Jaka jest stolica Hiszpanii? \n\n" +
+                        "Zielony kolor kwadratu oznacza wyjście i ukończenie labiryntu \n" +
                         "Powodzenia!"
 
         );
