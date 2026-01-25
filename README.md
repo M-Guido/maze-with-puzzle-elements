@@ -23,7 +23,7 @@ Zasoby: Własne grafiki .png (w tym postać gracza i drzwi).
 📂 Struktura Projektu
 src/ - Kod źródłowy (klasy: Labirynt, GamePanel, Wordle, Wynik, EkranGlow).
 
-res/ - Grafiki, obrazki tła i tekstury.
+res/ - Grafiki, obrazki tła i tekstury. pierwotnie był bez tego folderu, więc należy wyciągnąć wszystkie pliki to folderu głwnego jakby pojawiały się błędy. 
 
 docs/ - Wygenerowana dokumentacja JavaDoc.
 
