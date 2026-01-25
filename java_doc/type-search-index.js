@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"EkranGlow"},{"p":"<Unnamed>","l":"Labirynt"},{"p":"<Unnamed>","l":"Main"},{"p":"<Unnamed>","l":"matma"},{"p":"<Unnamed>","l":"Pytania"},{"p":"<Unnamed>","l":"Wordle"},{"p":"<Unnamed>","l":"Wynik"},{"p":"<Unnamed>","l":"Zasady"}];updateSearchResults();
