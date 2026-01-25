@@ -2,83 +2,52 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
-public class Wordle {
+public class Labirynt {
+    public void granko(int levelIndex, String nick) {
+        JFrame labframe = new JFrame("Giera");
+        labframe.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        labframe.setSize(1280, 1024);
+        labframe.setLayout(new BorderLayout());
 
-    public void pokazOknoWpisywania() {
-        JFrame frame = new JFrame("Wordle - Wpisywanie słów");
-        frame.setFont(new Font("Comic Sans MS", Font.BOLD, 12));
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(1280, 1024);
 
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBorder(new EmptyBorder(12, 12, 12, 12));
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setBorder(new EmptyBorder(10, 20, 10, 20));
 
-        JPanel input = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        JLabel lbl = new JLabel("Podaj słowo:");
-        JTextField tf = new JTextField(20);
-        JButton add = new JButton("Dodaj");
-        JButton back = new JButton("Powrót do menu");
+        JLabel title = new JLabel("Labirynt");
+        title.setFont(new Font("Comic Sans MS", Font.BOLD, 24));
 
-        input.add(lbl);
-        input.add(tf);
-        input.add(add);
+        JLabel timeLabel = new JLabel("Czas: 00:00");
+        timeLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
+        timeLabel.setBorder(new EmptyBorder(0, 50, 0, 0)); // Odstęp od tytułu
 
-        JTextArea out = new JTextArea(10, 30);
-        out.setEditable(false);
-        JScrollPane scroll = new JScrollPane(out);
+        JButton backToMenu = new JButton("Powrót do menu");
+        backToMenu.setFont(new Font("Comic Sans MS", Font.BOLD, 14));
 
-        String odpowiedz = "Rower";
+        topPanel.add(title, BorderLayout.WEST);
+        topPanel.add(timeLabel, BorderLayout.CENTER); // Czas na środku góry
+        topPanel.add(backToMenu, BorderLayout.EAST);
 
-        add.addActionListener(e -> {
-            String slowo = tf.getText().trim();
-            char[] s = slowo.toCharArray();
-            char[] o = odpowiedz.toCharArray();
+        labframe.add(topPanel, BorderLayout.NORTH);
 
-            if (slowo.isEmpty()) {
-                JOptionPane.showMessageDialog(frame, "Nie wpisano żadnego słowa!");
-                tf.requestFocusInWindow();
-                return;
-            }
-            if(slowo.length()!=5){
-                JOptionPane.showMessageDialog(frame, "Tylko słowa jest 5-cio literowe!");
-                tf.requestFocusInWindow();
-                return;
-            }
-            for (int i = 0; i < s.length; i++) {
-                if (s[i] == o[i]) {
-                    out.append("Litera " + s[i] + " jest na właściwym miejscu!\n");
-                } else if (slowo.contains(String.valueOf(o[i]))) {
-                    out.append("Litera " + s[i] + " jest w słowie, ale w złym miejscu.\n");
-                } else {
-                    out.append("Litery " + s[i] + " nie ma w słowie.\n");
-                }
-            }
-            out.append(slowo + "\n");
-            if(slowo.equals(odpowiedz)){
-                out.append("Gratulacje, Zgadłeś możesz przejść dalej!");
-                Labirynt lab = new Labirynt();
-                lab.granko();
-                frame.dispose();
-            }
-            tf.setText("");
-            tf.requestFocusInWindow();
+        GamePanel gp = new GamePanel(levelIndex);
+        gp.setPlayerNick(nick);
+        labframe.add(gp, BorderLayout.CENTER);
+
+
+        Timer guiTimer = new Timer(500, e -> {
+            timeLabel.setText("Czas: " + gp.getFormattedTime());
         });
+        guiTimer.start();
 
-        tf.addActionListener(e -> add.doClick());
+        labframe.setLocationRelativeTo(null);
+        labframe.setResizable(false);
+        labframe.setVisible(true);
 
-        back.addActionListener(e -> {
-            frame.dispose();
+        SwingUtilities.invokeLater(gp::requestFocusInWindow);
+
+        backToMenu.addActionListener(e -> {
+            labframe.dispose();
             new EkranGlow().pokazMenu();
         });
-
-        panel.add(input, BorderLayout.NORTH);
-        panel.add(scroll, BorderLayout.CENTER);
-        panel.add(back, BorderLayout.SOUTH);
-
-        frame.setContentPane(panel);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-
-        SwingUtilities.invokeLater(tf::requestFocusInWindow);
     }
 }
