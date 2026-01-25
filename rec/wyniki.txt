@@ -1,0 +1,3 @@
+mikson;47;Poziom 1
+mikolaj;137;Poziom 1
+miko;193;Poziom 2
